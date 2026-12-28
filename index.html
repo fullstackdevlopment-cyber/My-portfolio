@@ -1,0 +1,1345 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080808" />
+    <title>Pranav Malve | Frontend Developer</title>
+    <style>
+      :root {
+        --red: #ed2639;
+        --silver: #c4c8cf;
+        --muted: #999;
+        --bg: #080808;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 80px;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: #fff;
+        font-family: Inter, Arial, sans-serif;
+      }
+      a {
+        color: inherit;
+      }
+      .wrap {
+        width: min(1050px, calc(100% - 40px));
+        margin: auto;
+      }
+      .red {
+        color: var(--red);
+      }
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: #080808ed;
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid #ffffff16;
+      }
+      .nav-inner {
+        height: 68px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .logo {
+        font-size: 23px;
+        font-weight: 900;
+        text-decoration: none;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        font-size: 12px;
+        color: #ccc;
+      }
+      .nav-links a {
+        text-decoration: none;
+      }
+      .nav-links a:hover {
+        color: var(--red);
+      }
+      .menu-btn {
+        display: none;
+        background: none;
+        border: 1px solid #555;
+        color: white;
+        padding: 8px 12px;
+        border-radius: 5px;
+      }
+      .button {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 13px 19px;
+        background: var(--red);
+        color: white;
+        border-radius: 5px;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: 0.25s;
+      }
+      .button:hover {
+        background: #ff4656;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 30px #ed26394d;
+      }
+      .button.outline {
+        border: 1px solid #777;
+        background: transparent;
+      }
+      .button.outline:hover {
+        border-color: var(--red);
+        background: #ed263918;
+      }
+      .hero {
+        min-height: 590px;
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 35px;
+        align-items: center;
+        padding-top: 70px;
+        padding-bottom: 70px;
+      }
+      .eyebrow {
+        font-size: 12px;
+        letter-spacing: 3px;
+        color: #aaa;
+      }
+      .dot {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        background: var(--red);
+        border-radius: 50%;
+        margin-right: 8px;
+      }
+      .hero h1 {
+        font-size: clamp(48px, 7vw, 76px);
+        line-height: 0.98;
+        letter-spacing: -3px;
+        margin: 20px 0;
+      }
+      .hero h2 {
+        font-size: 21px;
+        margin: 0 0 20px;
+      }
+      .intro {
+        max-width: 490px;
+        color: #aaa;
+        font-size: 14px;
+        line-height: 1.9;
+      }
+      .actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 28px;
+      }
+      .socials {
+        display: flex;
+        gap: 12px;
+        margin-top: 32px;
+      }
+      .social {
+        width: 39px;
+        height: 39px;
+        border: 1px solid #555;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        text-decoration: none;
+        color: #ddd;
+        font-size: 13px;
+        transition: 0.2s;
+      }
+      .social:hover {
+        border-color: var(--red);
+        color: var(--red);
+        transform: translateY(-3px);
+      }
+      .photo-wrap {
+        position: relative;
+        min-height: 350px;
+        display: grid;
+        place-items: center;
+      }
+      .orbit {
+        position: absolute;
+        width: 320px;
+        height: 320px;
+        border: 1px solid #ed263925;
+        border-radius: 50%;
+        animation: spin 25s linear infinite;
+      }
+      .orbit:after {
+        content: "";
+        position: absolute;
+        top: 38px;
+        right: 28px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--red);
+        box-shadow: 0 0 22px var(--red);
+      }
+      .photo {
+        position: relative;
+        z-index: 1;
+        width: 260px;
+        height: 290px;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid #777;
+        box-shadow: 0 0 65px #ed263925;
+        background: #171717;
+      }
+      .photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .photo-fallback {
+        display: none;
+        height: 100%;
+        align-items: center;
+        justify-content: center;
+        font-size: 65px;
+        font-weight: 900;
+      }
+      .photo-label {
+        position: absolute;
+        z-index: 2;
+        bottom: 4px;
+        right: 0;
+        background: #171717;
+        border: 1px solid #666;
+        padding: 12px 15px;
+        border-radius: 7px;
+        font-size: 11px;
+      }
+      .strip {
+        border-block: 1px solid #ffffff16;
+        background: #ffffff08;
+      }
+      .strip .wrap {
+        display: flex;
+        justify-content: space-around;
+        gap: 20px;
+        flex-wrap: wrap;
+        padding: 20px;
+        color: #aaa;
+        font-size: 11px;
+        letter-spacing: 2px;
+      }
+      section {
+        scroll-margin-top: 75px;
+      }
+      .section {
+        padding: 85px 0;
+      }
+      .section.dark {
+        background: #0d0d0d;
+      }
+      .section-label {
+        font-size: 11px;
+        letter-spacing: 3px;
+        color: var(--red);
+      }
+      .section h2 {
+        font-size: clamp(30px, 5vw, 43px);
+        letter-spacing: -1.5px;
+        margin: 12px 0;
+      }
+      .line {
+        width: 48px;
+        height: 3px;
+        background: var(--red);
+        margin: 18px 0 35px;
+      }
+      .about-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 35px;
+      }
+      .copy {
+        font-size: 14px;
+        line-height: 2;
+        color: #aaa;
+      }
+      .card {
+        background: linear-gradient(145deg, #171717, #101010);
+        border: 1px solid #ffffff15;
+        border-radius: 10px;
+        transition: 0.3s;
+      }
+      .card:hover {
+        transform: translateY(-5px);
+        border-color: #ed2639a0;
+      }
+      .contact-info {
+        padding: 24px;
+        display: grid;
+        gap: 20px;
+      }
+      .info-label {
+        font-size: 10px;
+        color: #777;
+        margin-bottom: 5px;
+      }
+      .info-value {
+        font-size: 14px;
+      }
+      .info-value a {
+        color: var(--red);
+        text-decoration: none;
+      }
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .skill {
+        padding: 22px;
+      }
+      .skill-icon {
+        font-size: 30px;
+        margin-bottom: 15px;
+      }
+      .skill h3 {
+        font-size: 16px;
+        margin: 0;
+      }
+      .skill p {
+        font-size: 12px;
+        color: #888;
+      }
+      .bar {
+        height: 5px;
+        background: #333;
+        border-radius: 8px;
+        overflow: hidden;
+        margin-top: 15px;
+      }
+      .bar span {
+        display: block;
+        width: 0;
+        height: 100%;
+        background: linear-gradient(90deg, #a50d20, #fa3449);
+        transition: width 1.2s;
+      }
+      .note {
+        font-size: 11px;
+        color: #666;
+        margin-top: 15px;
+      }
+      .timeline {
+        border-left: 2px solid var(--red);
+        padding: 5px 0 5px 28px;
+        position: relative;
+      }
+      .timeline:before {
+        content: "";
+        position: absolute;
+        left: -7px;
+        top: 8px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--red);
+        box-shadow: 0 0 15px var(--red);
+      }
+      .tag {
+        display: inline-block;
+        font-size: 10px;
+        letter-spacing: 1px;
+        color: #e6a4aa;
+        background: #ed26391b;
+        border: 1px solid #ed263938;
+        padding: 6px 9px;
+        border-radius: 4px;
+      }
+      .timeline h3 {
+        margin: 20px 0 8px;
+        font-size: 21px;
+      }
+      .timeline p {
+        font-size: 13px;
+        color: #aaa;
+        line-height: 1.8;
+      }
+      .projects {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+      .project-art {
+        height: 150px;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(ellipse at center, #343434, #111);
+        font-size: 48px;
+        color: #ddd;
+      }
+      .project-content {
+        padding: 22px;
+      }
+      .project-content h3 {
+        font-size: 19px;
+        margin: 18px 0 8px;
+      }
+      .project-content p {
+        font-size: 13px;
+        line-height: 1.8;
+        color: #999;
+        min-height: 45px;
+      }
+      .project-link {
+        display: inline-block;
+        margin-top: 12px;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .project-link:hover {
+        color: var(--red);
+      }
+      .contact {
+        text-align: center;
+      }
+      .contact p {
+        max-width: 520px;
+        margin: 20px auto 30px;
+        color: #999;
+        font-size: 14px;
+        line-height: 1.9;
+      }
+      footer {
+        border-top: 1px solid #ffffff16;
+        padding: 25px 0;
+        text-align: center;
+        color: #666;
+        font-size: 11px;
+        letter-spacing: 1px;
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        transition:
+          opacity 0.7s,
+          transform 0.7s;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .cursor {
+        display: inline-block;
+        width: 2px;
+        height: 1em;
+        background: var(--red);
+        vertical-align: middle;
+        animation: blink 0.8s infinite;
+      }
+      .top {
+        position: fixed;
+        right: 22px;
+        bottom: 22px;
+        width: 43px;
+        height: 43px;
+        border: 0;
+        border-radius: 50%;
+        background: var(--red);
+        color: white;
+        font-size: 20px;
+        cursor: pointer;
+        display: none;
+        z-index: 8;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+      @media (max-width: 700px) {
+        .nav-links {
+          display: none;
+          position: absolute;
+          top: 68px;
+          left: 0;
+          right: 0;
+          padding: 20px;
+          background: #101010;
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .nav-links.open {
+          display: flex;
+        }
+        .menu-btn {
+          display: block;
+        }
+        .hero {
+          grid-template-columns: 1fr;
+          text-align: center;
+          padding-top: 55px;
+        }
+        .hero .intro {
+          margin: auto;
+        }
+        .actions,
+        .socials {
+          justify-content: center;
+        }
+        .photo-wrap {
+          grid-row: 1;
+          min-height: 300px;
+        }
+        .photo {
+          width: 220px;
+          height: 245px;
+        }
+        .orbit {
+          width: 270px;
+          height: 270px;
+        }
+        .photo-label {
+          right: 4%;
+        }
+        .about-grid {
+          grid-template-columns: 1fr;
+        }
+        .skills-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .projects {
+          grid-template-columns: 1fr;
+        }
+        .section {
+          padding: 65px 0;
+        }
+      }
+      @media (max-width: 420px) {
+        .skills-grid {
+          grid-template-columns: 1fr;
+        }
+        .wrap {
+          width: calc(100% - 30px);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *:before,
+        *:after {
+          animation: none !important;
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+
+      /* Long, tactile hanging pull-cord */
+      .lamp-rope {
+        position: fixed;
+        z-index: 30;
+        top: 0;
+        right: 42px;
+        width: 54px;
+        height: 380px;
+        border: 0;
+        background: transparent;
+        cursor: grab;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        touch-action: none;
+        user-select: none;
+        transform-origin: top center;
+        filter: drop-shadow(2px 3px 3px #0007);
+      }
+      .lamp-rope:active {
+        cursor: grabbing;
+      }
+      .lamp-cord {
+        position: relative;
+        display: block;
+        width: 7px;
+        height: 320px;
+        flex: none;
+        border-radius: 8px;
+        background:
+          repeating-linear-gradient(
+            112deg,
+            transparent 0 2px,
+            #ffffff70 2px 3px,
+            transparent 3px 5px
+          ),
+          repeating-linear-gradient(
+            68deg,
+            #51483f 0 2px,
+            #b6a58f 2px 4px,
+            #6b5a49 4px 6px
+          );
+        box-shadow:
+          inset 1px 0 1px #fff8,
+          inset -1px 0 2px #241b15,
+          2px 1px 3px #0005;
+        transform-origin: top center;
+        transition: height 0.16s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      .lamp-cord:before,
+      .lamp-cord:after {
+        content: "";
+        position: absolute;
+        inset: 0 auto 0 1px;
+        width: 2px;
+        border-radius: 4px;
+        background: #e5d7c5a8;
+        transform: translateX(2px);
+        opacity: 0.65;
+      }
+      .lamp-cord:after {
+        transform: translateX(4px);
+        background: #382d25;
+        opacity: 0.7;
+      }
+      .lamp-knot {
+        position: relative;
+        display: block;
+        width: 22px;
+        height: 24px;
+        margin-top: -2px;
+        border-radius: 45% 45% 50% 50%;
+        background: repeating-linear-gradient(
+          105deg,
+          #6b5948 0 3px,
+          #c0ad95 3px 5px,
+          #514235 5px 7px
+        );
+        box-shadow:
+          inset 1px 1px 2px #fff8,
+          inset -2px -2px 3px #21170f,
+          2px 3px 4px #0008;
+        transform-origin: top center;
+        transition: transform 0.14s;
+      }
+      .lamp-knot:before,
+      .lamp-knot:after {
+        content: "";
+        position: absolute;
+        top: 3px;
+        width: 10px;
+        height: 12px;
+        border: 3px solid #8d7962;
+        border-radius: 70% 40% 65% 45%;
+        background: transparent;
+        box-shadow: inset 0 0 2px #fff5;
+      }
+      .lamp-knot:before {
+        left: -7px;
+        transform: rotate(28deg);
+      }
+      .lamp-knot:after {
+        right: -7px;
+        transform: rotate(-28deg);
+      }
+      .lamp-rope.dragging .lamp-knot,
+      .lamp-rope.pulled .lamp-knot {
+        filter: drop-shadow(0 0 7px #ffc36b);
+      }
+      .lamp-rope.swing {
+        animation: ropeSwing 0.7s ease-out;
+      }
+      @keyframes ropeSwing {
+        0% {
+          transform: rotate(0);
+        }
+        18% {
+          transform: rotate(5deg);
+        }
+        42% {
+          transform: rotate(-3.5deg);
+        }
+        65% {
+          transform: rotate(2deg);
+        }
+        82% {
+          transform: rotate(-1deg);
+        }
+        100% {
+          transform: rotate(0);
+        }
+      }
+      .lamp-hint {
+        position: fixed;
+        z-index: 29;
+        top: 285px;
+        right: 12px;
+        background: #191919;
+        color: #eee;
+        border: 1px solid #777;
+        border-radius: 5px;
+        padding: 7px 10px;
+        font-size: 10px;
+        letter-spacing: 0.5px;
+        opacity: 0;
+        transform: translateY(-5px);
+        transition: 0.2s;
+        pointer-events: none;
+      }
+      .lamp-rope:hover + .lamp-hint,
+      .lamp-rope:focus-visible + .lamp-hint,
+      .lamp-rope.dragging + .lamp-hint {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      body.bright-mode {
+        --red: #f06b2f;
+        --silver: #665448;
+        --muted: #776b60;
+        --bg: #fffdf9;
+        background: #fffdf9;
+        color: #302820;
+      }
+      body.bright-mode .nav {
+        background: #fffdf9ed;
+        border-bottom-color: #e8dfd5;
+      }
+      body.bright-mode .nav-links {
+        color: #66594e;
+      }
+      body.bright-mode .nav-links a:hover {
+        color: #f06b2f;
+      }
+      body.bright-mode .button {
+        background: #f06b2f;
+        color: white;
+      }
+      body.bright-mode .button:hover {
+        background: #d95720;
+      }
+      body.bright-mode .button.outline {
+        background: transparent;
+        color: #59483b;
+        border-color: #b9a99a;
+      }
+      body.bright-mode .button.outline:hover {
+        border-color: #f06b2f;
+        background: #f06b2f12;
+      }
+      body.bright-mode .hero .eyebrow,
+      body.bright-mode .intro,
+      body.bright-mode .copy,
+      body.bright-mode .timeline p,
+      body.bright-mode .contact p {
+        color: #776b60;
+      }
+      body.bright-mode .strip {
+        background: #f1e9df;
+        border-color: #e8dfd5;
+      }
+      body.bright-mode .strip .wrap {
+        color: #76675a;
+      }
+      body.bright-mode .section.dark {
+        background: #f5eee6;
+      }
+      body.bright-mode .card {
+        background: linear-gradient(145deg, #fffefa, #f4eee7);
+        border-color: #e5d9cc;
+        box-shadow: 0 9px 28px #63452a10;
+      }
+      body.bright-mode .card:hover {
+        border-color: #f06b2f99;
+        box-shadow: 0 14px 32px #f06b2f20;
+      }
+      body.bright-mode .info-label,
+      body.bright-mode .skill p,
+      body.bright-mode .note {
+        color: #918174;
+      }
+      body.bright-mode .info-value {
+        color: #3d3027;
+      }
+      body.bright-mode .info-value a {
+        color: #d95c27;
+      }
+      body.bright-mode .bar {
+        background: #e3d7ca;
+      }
+      body.bright-mode .project-art {
+        background: radial-gradient(ellipse at center, #ead9c7, #d7c2ad);
+        color: #594331;
+      }
+      body.bright-mode .project-content p {
+        color: #786b60;
+      }
+      body.bright-mode .project-link {
+        color: #b84d24;
+      }
+      body.bright-mode .project-link:hover {
+        color: #e87939;
+      }
+      body.bright-mode .tag {
+        color: #b84d24;
+        background: #f06b2f12;
+        border-color: #f06b2f40;
+      }
+      body.bright-mode .social {
+        color: #59483b;
+        border-color: #c7b7a8;
+      }
+      body.bright-mode .social:hover {
+        color: #f06b2f;
+        border-color: #f06b2f;
+      }
+      body.bright-mode .timeline {
+        border-left-color: #f06b2f;
+      }
+      body.bright-mode .timeline:before {
+        background: #f06b2f;
+        box-shadow: 0 0 15px #f06b2f88;
+      }
+      body.bright-mode .timeline .red {
+        color: #bd5128;
+      }
+      body.bright-mode footer {
+        border-top-color: #e8dfd5;
+        color: #88796d;
+      }
+      body.bright-mode .photo {
+        border-color: #c9b8a8;
+        box-shadow: 0 0 65px #f06b2f25;
+      }
+      body.bright-mode .photo-label {
+        background: #fffefa;
+        color: #59483b;
+        border-color: #d8c9ba;
+      }
+      body.bright-mode .orbit {
+        border-color: #f06b2f35;
+      }
+      body.bright-mode .orbit:after {
+        background: #ff8a45;
+        box-shadow: 0 0 22px #ff8a45;
+      }
+      body.bright-mode .cursor {
+        background: #f06b2f;
+      }
+      body.bright-mode .top {
+        background: #f06b2f;
+      }
+      body.bright-mode .lamp-hint {
+        background: #fffefa;
+        color: #59483b;
+        border-color: #d8c9ba;
+      }
+      body.bright-mode .lamp-cord {
+        background:
+          repeating-linear-gradient(
+            112deg,
+            transparent 0 2px,
+            #ffffffaa 2px 3px,
+            transparent 3px 5px
+          ),
+          repeating-linear-gradient(
+            68deg,
+            #76563e 0 2px,
+            #e0c7a7 2px 4px,
+            #9a704c 4px 6px
+          );
+      }
+      body.bright-mode .lamp-knot {
+        background: repeating-linear-gradient(
+          105deg,
+          #76563e 0 3px,
+          #e0c7a7 3px 5px,
+          #9a704c 5px 7px
+        );
+      }
+      @media (max-width: 700px) {
+        .lamp-rope {
+          right: 72px;
+          height: 320px;
+        }
+        .lamp-cord {
+          height: 260px;
+        }
+        .lamp-hint {
+          top: 225px;
+          right: 55px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .lamp-rope.swing {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <button
+      class="lamp-rope"
+      id="lampRope"
+      type="button"
+      aria-label="Pull the lamp cord to switch to bright theme"
+      aria-pressed="false"
+      title="Pull to switch theme"
+    >
+      <span class="lamp-cord"></span
+      ><span class="lamp-knot" aria-hidden="true"></span>
+    </button>
+    <div class="lamp-hint" id="lampHint">PULL TO CHANGE THEME</div>
+
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="logo" href="#home">P<span class="red">M.</span></a>
+        <nav class="nav-links" id="navLinks">
+          <a href="#about">ABOUT</a><a href="#skills">SKILLS</a
+          ><a href="#education">EDUCATION</a><a href="#projects">PROJECTS</a
+          ><a class="button" href="#contact">LET'S TALK ↗</a>
+        </nav>
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">
+          ☰
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="wrap hero" id="home">
+        <div class="reveal">
+          <div class="eyebrow">
+            <span class="dot"></span>AVAILABLE FOR OPPORTUNITIES
+          </div>
+          <p class="eyebrow" style="margin-top: 28px; letter-spacing: 1px">
+            HELLO, I'M
+          </p>
+          <h1>PRANAV<br /><span class="red">MALVE.</span></h1>
+          <h2>
+            I'm a <span class="red" id="typing">Frontend Developer</span
+            ><span class="cursor"></span>
+          </h2>
+          <p class="intro">
+            I craft beautiful, responsive and interactive digital experiences
+            using modern web technologies.
+          </p>
+          <div class="actions">
+            <a class="button" href="#projects">EXPLORE MY WORK ↗</a
+            ><a class="button outline" href="#contact">CONTACT ME</a>
+          </div>
+          <div class="socials">
+            <a
+              class="social"
+              href="https://www.instagram.com/pranav_malve_45/"
+              target="_blank"
+              rel="noopener"
+              >ig</a
+            ><a
+              class="social"
+              href="https://github.com/Pranav-Malve"
+              target="_blank"
+              rel="noopener"
+              >GH</a
+            ><a
+              class="social"
+              href="https://www.linkedin.com/in/pranav-malve-846bb63a4/"
+              target="_blank"
+              rel="noopener"
+              >in</a
+            >
+          </div>
+        </div>
+        <div class="photo-wrap reveal">
+          <div class="orbit"></div>
+          <div class="photo">
+            <img
+              src="https://pranav-malve-45.netlify.app/Gemini_Generated_Image_inv315inv315inv3.png"
+              alt="Pranav Malve"
+              onerror="
+                this.style.display = 'none';
+                this.nextElementSibling.style.display = 'flex';
+              "
+            />
+            <div class="photo-fallback">P<span class="red">M</span></div>
+          </div>
+          <div class="photo-label">✦ FRONTEND DEVELOPER</div>
+        </div>
+      </section>
+      <div class="strip">
+        <div class="wrap">
+          <span>HTML5</span><span>CSS3</span><span class="red">JAVASCRIPT</span
+          ><span>REACT</span><span>GIT & GITHUB</span><span>C++ DSA</span>
+        </div>
+      </div>
+      <section class="section wrap" id="about">
+        <div class="reveal">
+          <div class="section-label">01 / INTRODUCTION</div>
+          <h2>ABOUT <span class="red">ME.</span></h2>
+          <div class="line"></div>
+          <div class="about-grid">
+            <div class="copy">
+              I am a creative, passionate, and detail-oriented Frontend
+              Developer with a strong focus on building visually appealing,
+              high-performing, and user-centric web applications. I enjoy
+              transforming complex ideas and requirements into clean, intuitive,
+              and responsive interfaces that deliver seamless user
+              experiences.<br /><br />My development approach combines modern
+              design principles with efficient, maintainable code. I work with
+              modern web technologies, continuously learning and adapting to new
+              tools and industry trends. My goal is to build impactful digital
+              solutions that provide real value to users and businesses alike.
+            </div>
+            <div class="card contact-info">
+              <div>
+                <div class="info-label">NAME</div>
+                <div class="info-value">Pranav Malve</div>
+              </div>
+              <div>
+                <div class="info-label">LOCATION</div>
+                <div class="info-value">Nashik, Maharashtra</div>
+              </div>
+              <div>
+                <div class="info-label">EMAIL</div>
+                <div class="info-value">
+                  <a href="mailto:ptime72@gmail.com">ptime72@gmail.com</a>
+                </div>
+              </div>
+              <div>
+                <div class="info-label">PHONE</div>
+                <div class="info-value">
+                  <a href="tel:7777777777">7777777777</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section dark" id="skills">
+        <div class="wrap reveal">
+          <div class="section-label">02 / WHAT I DO</div>
+          <h2>MY <span class="red">SKILLS.</span></h2>
+          <div class="line"></div>
+          <div class="skills-grid">
+            <div class="card skill">
+              <div class="skill-icon">🌐</div>
+              <h3>HTML5</h3>
+              <p>Semantic markup & structure</p>
+              <div class="bar"><span data-width="90%"></span></div>
+            </div>
+            <div class="card skill">
+              <div class="skill-icon">🎨</div>
+              <h3>CSS3</h3>
+              <p>Responsive styling & animations</p>
+              <div class="bar"><span data-width="85%"></span></div>
+            </div>
+            <div class="card skill">
+              <div class="skill-icon">⚡</div>
+              <h3>JavaScript</h3>
+              <p>Interactive web experiences</p>
+              <div class="bar"><span data-width="80%"></span></div>
+            </div>
+            <div class="card skill">
+              <div class="skill-icon">⚛️</div>
+              <h3>React</h3>
+              <p>Component-based interfaces</p>
+              <div class="bar"><span data-width="75%"></span></div>
+            </div>
+            <div class="card skill">
+              <div class="skill-icon">🔀</div>
+              <h3>Git</h3>
+              <p>Version control</p>
+              <div class="bar"><span data-width="75%"></span></div>
+            </div>
+            <div class="card skill">
+              <div class="skill-icon">💻</div>
+              <h3>GitHub & C++ DSA</h3>
+              <p>Collaboration & problem solving</p>
+              <div class="bar"><span data-width="70%"></span></div>
+            </div>
+          </div>
+          <p class="note">
+            Skill bars are illustrative visual indicators, not verified
+            proficiency scores.
+          </p>
+        </div>
+      </section>
+      <section class="section wrap" id="education">
+        <div class="reveal">
+          <div class="section-label">03 / MY JOURNEY</div>
+          <h2>EDU<span class="red">CATION.</span></h2>
+          <div class="line"></div>
+          <div class="timeline">
+            <span class="tag">2023 — 2026</span>
+            <h3>Diploma in Information Technology</h3>
+            <div class="red" style="font-size: 14px">
+              Government Polytechnic Nashik
+            </div>
+            <p>
+              Focused on learning Algorithms, DBMS, Computer Networks, Operating
+              Systems, Software Testing, Software Engineering, and Programming
+              Languages.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="section dark" id="projects">
+        <div class="wrap reveal">
+          <div class="section-label">04 / SELECTED WORK</div>
+          <h2>MY <span class="red">PROJECTS.</span></h2>
+          <div class="line"></div>
+          <div class="projects">
+            <article class="card">
+              <div class="project-art">🏏</div>
+              <div class="project-content">
+                <span class="tag">JAVASCRIPT · ARRAY</span>
+                <h3>Cricket Questions</h3>
+                <p>
+                  An interactive cricket quiz featuring an array of 100
+                  questions.
+                </p>
+                <a
+                  class="project-link"
+                  href="https://cricket-quiz-10q.netlify.app/"
+                  target="_blank"
+                  rel="noopener"
+                  >VIEW LIVE PROJECT ↗</a
+                >
+              </div>
+            </article>
+            <article class="card">
+              <div class="project-art">⌘</div>
+              <div class="project-content">
+                <span class="tag">HTML · CSS · JAVASCRIPT</span>
+                <h3>GitHub 30 Profiles</h3>
+                <p>A simple website displaying 30 GitHub profiles.</p>
+                <a
+                  class="project-link"
+                  href="https://github-30-profiles.netlify.app/"
+                  target="_blank"
+                  rel="noopener"
+                  >VIEW LIVE PROJECT ↗</a
+                >
+              </div>
+            </article>
+            <article class="card">
+              <div class="project-art">✓</div>
+              <div class="project-content">
+                <span class="tag">HTML · CSS</span>
+                <h3>To Do List</h3>
+                <p>A task manager to create and delete everyday jobs.</p>
+                <a
+                  class="project-link"
+                  href="https://list-to-d0.netlify.app/"
+                  target="_blank"
+                  rel="noopener"
+                  >VIEW LIVE PROJECT ↗</a
+                >
+              </div>
+            </article>
+            <article class="card">
+              <div class="project-art">✦</div>
+              <div class="project-content">
+                <span class="tag">HTML · JAVASCRIPT</span>
+                <h3>Clicker of Greeting</h3>
+                <p>A fun click interaction that displays a greeting message.</p>
+                <a
+                  class="project-link"
+                  href="https://simple-clicker-for-greeting.netlify.app/"
+                  target="_blank"
+                  rel="noopener"
+                  >VIEW LIVE PROJECT ↗</a
+                >
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section wrap" id="contact">
+        <div class="reveal contact">
+          <div class="section-label">05 / GET IN TOUCH</div>
+          <h2>LET'S BUILD<br /><span class="red">SOMETHING GREAT.</span></h2>
+          <p>
+            Have an idea, an opportunity, or a project in mind? I'd love to
+            connect and create something meaningful together.
+          </p>
+          <a
+            class="button"
+            href="mailto:ptime72@gmail.com?subject=Let's%20Connect"
+            >SAY HELLO ↗</a
+          >
+          <div class="socials" style="justify-content: center">
+            <a
+              class="social"
+              href="https://github.com/Pranav-Malve"
+              target="_blank"
+              rel="noopener"
+              >GH</a
+            ><a
+              class="social"
+              href="https://www.instagram.com/pranav_malve_45/"
+              target="_blank"
+              rel="noopener"
+              >ig</a
+            ><a
+              class="social"
+              href="https://www.linkedin.com/in/pranav-malve-846bb63a4/"
+              target="_blank"
+              rel="noopener"
+              >in</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      © 2026 PRANAV MALVE. ALL RIGHTS RESERVED.<br /><br />DESIGNED WITH
+      <span class="red">♥</span> & CODE
+    </footer>
+    <button class="top" id="topBtn" aria-label="Back to top">↑</button>
+    <script>
+      // A long pull-cord with a little weight, drag lag and spring-back.
+      const lamp = document.getElementById("lampRope");
+      const cord = lamp.querySelector(".lamp-cord");
+      const knot = lamp.querySelector(".lamp-knot");
+      let startY = null,
+        startX = 0,
+        pull = 0,
+        pointer = null;
+      function toggleTheme() {
+        document.body.classList.toggle("bright-mode");
+        const bright = document.body.classList.contains("bright-mode");
+        lamp.setAttribute("aria-pressed", String(bright));
+        lamp.setAttribute(
+          "aria-label",
+          bright
+            ? "Pull down to return to dark theme"
+            : "Pull down to switch to warm bright theme",
+        );
+        document.getElementById("lampHint").textContent = bright
+          ? "WARM BRIGHT MODE · PULL FOR DARK"
+          : "DARK MODE · PULL FOR BRIGHT";
+      }
+      lamp.addEventListener("pointerdown", (e) => {
+        if (e.button !== undefined && e.button !== 0) return;
+        startY = e.clientY;
+        startX = e.clientX;
+        pull = 0;
+        pointer = e.pointerId;
+        lamp.classList.remove("swing");
+        lamp.classList.add("dragging");
+        lamp.setPointerCapture(pointer);
+        e.preventDefault();
+      });
+      lamp.addEventListener("pointermove", (e) => {
+        if (startY === null || e.pointerId !== pointer) return;
+        pull = Math.max(0, Math.min(150, e.clientY - startY));
+        const sideways = Math.max(
+          -12,
+          Math.min(12, (e.clientX - startX) * 0.22),
+        );
+        cord.style.height = 320 + pull + "px";
+        knot.style.transform = `translateX(${sideways}px) rotate(${sideways * 1.8}deg)`;
+      });
+      function finishPull(e) {
+        if (startY === null || (e && e.pointerId !== pointer)) return;
+        const activate = pull > 55;
+        startY = null;
+        pointer = null;
+        lamp.classList.remove("dragging");
+        cord.style.height = "320px";
+        knot.style.transform = "";
+        if (activate) {
+          toggleTheme();
+          lamp.classList.add("pulled");
+        }
+        // The rope swings gently as its weight settles back to vertical.
+        lamp.classList.add("swing");
+        window.setTimeout(() => {
+          lamp.classList.remove("pulled", "swing");
+        }, 750);
+      }
+      lamp.addEventListener("pointerup", finishPull);
+      lamp.addEventListener("pointercancel", finishPull);
+      lamp.addEventListener("lostpointercapture", () => {
+        if (startY !== null) finishPull();
+      });
+      lamp.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggleTheme();
+          lamp.classList.add("swing");
+          setTimeout(() => lamp.classList.remove("swing"), 750);
+        }
+      });
+
+      const menuBtn = document.getElementById("menuBtn"),
+        nav = document.getElementById("navLinks");
+      menuBtn.addEventListener("click", () => nav.classList.toggle("open"));
+      nav
+        .querySelectorAll("a")
+        .forEach((a) =>
+          a.addEventListener("click", () => nav.classList.remove("open")),
+        );
+      const observer = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              entry.target
+                .querySelectorAll("[data-width]")
+                .forEach((bar) => (bar.style.width = bar.dataset.width));
+              observer.unobserve(entry.target);
+            }
+          }),
+        { threshold: 0.12 },
+      );
+      document
+        .querySelectorAll(".reveal")
+        .forEach((el) => observer.observe(el));
+      const topBtn = document.getElementById("topBtn");
+      window.addEventListener(
+        "scroll",
+        () => (topBtn.style.display = window.scrollY > 450 ? "block" : "none"),
+        { passive: true },
+      );
+      topBtn.addEventListener("click", () =>
+        window.scrollTo({ top: 0, behavior: "smooth" }),
+      );
+      const typing = document.getElementById("typing"),
+        words = ["Frontend Developer", "Creative Coder", "UI Enthusiast"];
+      let wi = 0,
+        ci = words[0].length,
+        deleting = true;
+      function type() {
+        const word = words[wi];
+        ci += deleting ? -1 : 1;
+        typing.textContent = word.substring(0, ci);
+        let delay = deleting ? 55 : 100;
+        if (ci === 0) {
+          deleting = false;
+          wi = (wi + 1) % words.length;
+          delay = 350;
+        }
+        if (ci === words[wi].length && !deleting) {
+          deleting = true;
+          delay = 1300;
+        }
+        setTimeout(type, delay);
+      }
+      setTimeout(type, 2000);
+    </script>
+  </body>
+</html>
